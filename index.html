@@ -182,7 +182,7 @@ function loadThree(){
  })
 }
 async function loadModelBin(){
- const resp=await fetch('assets/model.bin')
+ const resp=await fetch('assets/model.bin?v=023e152c')
  if(!resp.ok)throw new Error('模型文件加载失败 ('+resp.status+')')
  const total=Number(resp.headers.get('content-length'))||2330000
  if(!resp.body||!resp.body.getReader){
