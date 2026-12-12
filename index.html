@@ -105,7 +105,7 @@ async function ensure3D(){
    }
    if(!window.createPujiang3D){
     info.textContent='正在构建 1911 浦江场景…'
-    await loadScript('assets/scene3d.js?v=20261212')
+    await loadScript('assets/scene3d.js?v=20261212b')
    }
    app3d=window.createPujiang3D(can,area,info,isTouch)
    return app3d
@@ -150,7 +150,7 @@ function warmUp(){
  function nextImg(){
   if(i>=queue.length){
    // Gently prefetch Three.js & 21KB scene script so entering 3D mode is instant
-   loadScript('assets/three.min.js').then(()=>loadScript('assets/scene3d.js?v=20261212')).catch(()=>{})
+   loadScript('assets/three.min.js').then(()=>loadScript('assets/scene3d.js?v=20261212b')).catch(()=>{})
    return
   }
   const u=queue[i++]

@@ -495,9 +495,10 @@ window.createPujiang3D = function createPujiang3D(canvas, stageEl, infoEl, isTou
   wing.castShadow = true; wing.receiveShadow = true;
   customs.add(wing);
 
-  const wingRoof = new T.Mesh(new T.ConeGeometry(16, 3.8, 4), matRoof);
-  wingRoof.rotation.y = Math.PI / 4;
-  wingRoof.scale.set(1.42, 1, 0.56);
+  const wingRoofGeo = new T.ConeGeometry(1, 3.8, 4);
+  wingRoofGeo.rotateY(Math.PI / 4);
+  const wingRoof = new T.Mesh(wingRoofGeo, matRoof);
+  wingRoof.scale.set(22.5, 1, 7.8);
   wingRoof.position.set(0, 13.0, 0);
   customs.add(wingRoof);
 
@@ -567,9 +568,10 @@ window.createPujiang3D = function createPujiang3D(canvas, stageEl, infoEl, isTou
     b.position.y = bh / 2;
     b.castShadow = true; b.receiveShadow = true;
     g.add(b);
-    const r = new T.Mesh(new T.ConeGeometry(bw * 0.56, 3.2, 4), isBrick ? new T.MeshStandardMaterial({ color: 0x7b3e28, roughness: 0.8 }) : matRoof);
-    r.rotation.y = Math.PI / 4;
-    r.scale.set(1.26, 1, bd / bw * 1.28);
+    const rGeo = new T.ConeGeometry(1, 3.2, 4);
+    rGeo.rotateY(Math.PI / 4);
+    const r = new T.Mesh(rGeo, isBrick ? new T.MeshStandardMaterial({ color: 0x7b3e28, roughness: 0.8 }) : matRoof);
+    r.scale.set(bw * 0.72, 1, bd * 0.72);
     r.position.y = bh + 1.55;
     g.add(r);
     g.position.set(bx, 2.2, -43.5);
@@ -790,7 +792,7 @@ window.createPujiang3D = function createPujiang3D(canvas, stageEl, infoEl, isTou
     scene.add(j);
     junks.push({ group: j, phase: jx * 0.2 });
   }
-  addJunk(-34, -22, 0.45, 0.95); // Customs clock tower foreground
+  addJunk(-53.5, -21.5, 0.42, 0.95); // Customs clock tower foreground left
   addJunk(34, -12, -0.3, 1.05);
   addJunk(42, -21, -0.55, 0.9);
 
@@ -1069,11 +1071,11 @@ window.createPujiang3D = function createPujiang3D(canvas, stageEl, infoEl, isTou
 
   // ---------- 10. Seven Historical Camera Presets ----------
   const presets = [
-    { pos: [-26.5, 9.6, 30.5],  tgt: [-1.0, 5.8, -5.0],    fov: 40, near: 0.12 }, // 0 归航
+    { pos: [-28.5, 10.2, 32.5], tgt: [-1.0, 7.2, -5.0],    fov: 43, near: 0.12 }, // 0 归航
     { pos: [-2.15, 3.65, 16.55],tgt: [-1.1, 4.1, 4.5],     fov: 46, near: 0.06 }, // 1 码头
-    { pos: [-2.18, 3.64, 15.05],tgt: [-1.96, 2.94, 14.18], fov: 38, near: 0.02 }, // 2 行李
+    { pos: [-2.22, 3.74, 15.22],tgt: [-2.04, 2.95, 14.16], fov: 42, near: 0.02 }, // 2 行李
     { pos: [-24.0, 31.0, 33.5], tgt: [-1.0, 3.5, -9.0],    fov: 44, near: 0.20 }, // 3 鸟瞰
-    { pos: [-44.5, 7.6, -7.5],  tgt: [-46.0, 11.4, -43.0], fov: 42, near: 0.12 }, // 4 钟楼
+    { pos: [-47.5, 6.2, -1.0],  tgt: [-46.5, 12.2, -42.0], fov: 46, near: 0.12 }, // 4 钟楼
     { pos: [-34.5, 3.3, 5.2],   tgt: [-5.5, 6.8, -6.5],    fov: 44, near: 0.10 }, // 5 船首
     { pos: [-2.14, 3.30, 14.54],tgt: [-2.10, 2.94, 14.28], fov: 32, near: 0.01 }  // 6 信笺
   ];
