@@ -4,12 +4,12 @@
 main{position:relative;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 header,footer,nav,section{display:flex;align-items:center}header{justify-content:space-between;padding:17px 3.4vw;border-bottom:1px solid #dac99a24;background:#11191a;z-index:1}
 .logo{font:25px 'STKaiti','KaiTi',serif;letter-spacing:.15em;margin-right:17px}small{font:12px Georgia,serif;color:#c6ac82;letter-spacing:2px}
-nav{gap:6px}nav button{font-size:14px;padding:9px 15px;color:#d0c3ad;border:1px solid transparent}nav .on{color:#ffdc9f;border-color:#dfb77c7d;background:#342e24}#stage{position:relative;isolation:isolate;overflow:hidden;background:#0c1011;touch-action:none}
-#photo,#rt{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0}#rt{cursor:grab}#rt:active{cursor:grabbing}
-#info{font-size:13px;color:#f9dfbd;position:absolute;top:16px;left:3vw;pointer-events:none;letter-spacing:1px;text-shadow:0 2px 5px #000;background:#121717b8;padding:7px 11px;max-width:90vw}
+nav{gap:6px}nav button{font-size:14px;padding:9px 15px;color:#d0c3ad;border:1px solid transparent;transition:background .15s,color .15s}nav .on{color:#ffdc9f;border-color:#dfb77c7d;background:#342e24}#stage{position:relative;isolation:isolate;overflow:hidden;background:#0c1011;touch-action:none}
+#photo,#rt{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0}#photo{transition:opacity .16s ease}#rt{cursor:grab}#rt:active{cursor:grabbing}
+#info{font-size:13px;color:#f9dfbd;position:absolute;top:16px;left:3vw;pointer-events:none;letter-spacing:1px;text-shadow:0 2px 5px #000;background:#121717b8;padding:7px 11px;max-width:90vw;border-radius:2px}
 footer{gap:2vw;padding:17px 3.4vw 21px;background:#101617;border-top:1px solid #d5bd8b30;justify-content:space-between}
 #read{max-width:580px;flex:1}h1{font:25px 'STKaiti','KaiTi',serif;letter-spacing:2px;display:inline;margin:0}#read small{margin-right:13px;font-size:13px}p{font-size:14px;line-height:1.7;margin:7px 0 0;color:#c5c2b8}
-section{gap:7px}section button{padding:3px;width:min(6.8vw,112px);min-width:45px;opacity:.62;border:1px solid transparent;position:relative}section button:hover{opacity:1}section img{display:block;aspect-ratio:1.6;width:100%;object-fit:cover;background:#1a2223}section .on{border-color:#edc687;opacity:1}section span{display:block;font-size:12px;margin:6px 0 1px}
+section{gap:7px}section button{padding:3px;width:min(6.8vw,112px);min-width:45px;opacity:.62;border:1px solid transparent;position:relative;transition:opacity .15s,border-color .15s}section button:hover{opacity:1}section img{display:block;aspect-ratio:1.6;width:100%;object-fit:cover;background:#1a2223}section .on{border-color:#edc687;opacity:1}section span{display:block;font-size:12px;margin:6px 0 1px}
 dialog{background:#1a2424;color:#f3dfb8;border:1px solid #b69a6f;padding:28px;width:min(92%,570px);line-height:1.8}dialog::backdrop{background:#050706bc}a{color:#eed097}dialog button{float:right;font-size:22px}
 [hidden]{display:none!important}
 @media(max-width:900px){footer{flex-direction:column;align-items:stretch}section{justify-content:space-between}section button{width:12vw}#read{max-width:none}#stage{min-height:0}header{padding:10px 3vw}nav button{padding:8px 10px}.logo{font-size:22px}header small{display:none}}
@@ -27,11 +27,10 @@ dialog{background:#1a2424;color:#f3dfb8;border:1px solid #b69a6f;padding:28px;wi
 <p>1911 年 12 月 25 日，孙中山经香港抵沪，在外滩海关码头登岸。七个机位把这次归程和五个月前的一封家书放进同一场景。</p>
 <p>邮轮、接驳汽艇与钟楼的距离经过艺术压缩。码头货物、日照、船体细节及书桌皆为创作。信中节选按现代字模重排，未复刻手迹。书桌是叙事道具，并无史料证明它曾摆在码头。</p>
 <p><a href="https://www.shobserver.cn/wx/detail.do?id=35380" target="_blank">上观新闻 · 孙中山与上海</a>　<a href="https://news.online.sh.cn/news/gb/content/2023-03/30/content_10043860.htm" target="_blank">上海热线 · 抵沪经过</a><br><a href="https://www.shac.net.cn/mgcq/mgmr/202612/t20261203_4437.html" target="_blank">中国第二历史档案馆 · 南洋华侨与家书</a><br><a href="https://www.virtualshanghai.net/Photos/Images?ID=401" target="_blank">Virtual Shanghai · 旧江海关</a></p>
-<p>图集采用 Blender Cycles 渲染。漫游使用轻量化三维网格，支持平滑运镜与阻尼手感：拖动旋转，滚轮或双指缩放，右键拖动平移，点当前机位复位。</p>
+<p>图集采用 Blender Cycles 渲染；实时漫游采用纯 Three.js 程序化轻量化构建，支持 60fps 阻尼运镜与动态江波。拖动旋转，滚轮或双指缩放，右键拖动平移，点当前机位复位。</p>
 </dialog>
 <script>
 const $=s=>document.querySelector(s),can=$('#rt'),im=$('#photo'),area=$('#stage'),info=$('#info')
-const [cams,sets]=[[[[-63.0,6.2,38.0],[-18.0,9.45,-0.0],26.0],[[-34.0,3.34,28.0],[-23.0,5.23,8.0],26.0],[[-32.59,3.71,25.49],[-32.27,2.802,24.52],42.0],[[-81.0,42.0,59.0],[-10.0,6.0,-1.0],37.0],[[-29.0,4.3,-10.0],[-45.0,15.3,-55.0],25.0],[[-61.0,3.1,19.0],[-25.0,9.3,1.0],27.0],[[-32.32,3.24,25.03],[-32.316,2.751,24.57],52.0]],[[[0.0254,0.0231,0.0199],3,35406,189792],[[0.8913,0.8122,0.6253],0,18592,88416],[[0.5234,0.2508,0.0802],1,6142,25440],[[0.3112,0.0446,0.017],0,3734,14436],[[0.006,0.021,0.0342],0,388,1152],[[1.0,0.6661,0.2508],3,484,1716],[[0.0033,0.0078,0.0127],0,2396,7776],[[0.5234,0.2508,0.0697],3,9864,54192],[[0.8046,0.3066,0.0511],2,2208,11088],[[0.0179,0.0494,0.0658],3,8864,41880],[[0.0037,0.0026,0.002],0,4600,24444],[[0.0546,0.0303,0.0179],0,19426,109488],[[0.548,0.4205,0.212],0,5952,27060],[[0.344,0.325,0.2508],0,21936,101976],[[0.7227,0.6055,0.3993],0,7640,34776],[[0.3686,0.0802,0.0303],0,584,2592],[[0.0329,0.0478,0.06],0,636,2088],[[1.0,0.5668,0.1835],2,456,2340],[[0.2428,0.0869,0.0265],1,3712,16656],[[0.3021,0.1166,0.037],1,2560,9192],[[0.6388,0.3345,0.1087],1,2914,13428],[[0.3587,0.1801,0.0759],1,3266,12816],[[0.1768,0.0781,0.0356],1,2482,9600],[[0.187,0.0915,0.043],1,4036,17844],[[0.3636,0.2011,0.0738],0,33630,200808],[[0.4368,0.2388,0.1139],1,1720,7740],[[0.6524,0.4205,0.1768],1,1656,7452],[[0.4995,0.2271,0.0582],1,2776,12492],[[0.1511,0.0278,0.009],0,1176,6624],[[0.4045,0.1011,0.021],1,256,1152],[[0.9158,0.7818,0.482],0,152,816],[[0.0329,0.0127,0.0041],0,4038,24084],[[0.5732,0.7012,0.68],0,768,4032],[[0.0078,0.0356,0.1304],0,732,2736]]]
 const pics=Array.from({length:7},(_,i)=>`assets/shot${i}.jpg`)
 const thumbs=Array.from({length:7},(_,i)=>`assets/thumb${i}.jpg`)
 const scenes=[
@@ -42,313 +41,124 @@ const scenes=[
 ['钟楼','旧江海关','1893 — 1911','当时外滩的江海关有红砖墙和一座中央钟楼。这一代海关楼建成于 1893 年。'],
 ['船首','从水面望去','1911.12.21','四天前，邮船曾在香港停靠，胡汉民、廖仲恺等人到港相迎。'],
 ['信笺','万里家书','1911.07.18','“每见家书一至，亦不能置之度外，常以此萦扰心神。”　节选自孙中山致邓泽如书。']]
+
 const isTouch='ontouchstart' in window||navigator.maxTouchPoints>0
-const hiDpr=Math.min(devicePixelRatio||1,isTouch?1.35:1.5)
-const loDpr=Math.min(devicePixelRatio||1,isTouch?.85:1.0)
-let T,reflect,water,viewRef,clipPlane,idx=0,active=false,renderer,world,camera,ready=false,drag=null,rafId=0,pending=false
-let curPos,curTgt,dstPos,dstTgt,curLens=50,dstLens=50,fly=null,lastTs=0,curDpr=hiDpr,refDirty=true,moving=false,hdTimer=0
-const pts=new Map();let pinchDist=0
+const imgCache=new Map()
+let idx=0,active=false,app3d=null,loading3d=null,reqToken=0
 
 for(let [k,item] of scenes.entries()){
  const bt=document.createElement('button')
- bt.innerHTML='<img alt="" loading="lazy" src="'+thumbs[k]+'"><span>'+item[0]+'</span>'
- bt.onclick=()=>select(k);$('#strip').append(bt)
+ bt.innerHTML='<img alt="" src="'+thumbs[k]+'"><span>'+item[0]+'</span>'
+ bt.onclick=()=>select(k)
+ $('#strip').append(bt)
 }
-function calcFov(lens){
- const asp=camera.aspect||1
- return 2*Math.atan(18/lens/Math.max(.88,Math.min(asp,16/9)))*180/Math.PI
+
+function showPhoto(k){
+ const src=pics[k],tok=++reqToken
+ if(im.getAttribute('src')===src){im.style.opacity='1';return}
+ const cached=imgCache.get(src)
+ if(cached&&cached.complete&&cached.naturalWidth>0){
+  im.src=src;im.style.opacity='1';return
+ }
+ // Keep UI crisp immediately with thumbnail fallback until full shot finishes
+ im.style.opacity='.92'
+ const loader=cached||new Image()
+ if(!cached){loader.src=src;imgCache.set(src,loader)}
+ loader.onload=()=>{if(tok===reqToken&&!active){im.src=src;im.style.opacity='1'}}
+ if(!cached)im.src=thumbs[k]
 }
+
 function select(n,instant=false){
  idx=(n+7)%7;const item=scenes[idx]
  $('#title').textContent=item[1];$('#story').textContent=item[3];$('#date').textContent=item[2]
  Array.from($('#strip').children).forEach((bt,j)=>bt.classList.toggle('on',j===idx))
- if(im.getAttribute('src')!==pics[idx]){im.src=pics[idx]}
  im.alt=item[1]
- if(active&&ready)gotoCam(idx,instant)
+ if(!active)showPhoto(idx)
+ if(active&&app3d)app3d.select(idx,instant)
  info.textContent=active?(isTouch?'单指旋转 · 双指缩放 · 点机位复位':'拖动旋转 · 滚轮缩放 · 右键平移'):'0'+(idx+1)+'   /   07'
 }
-function gotoCam(i,instant=false){
- const [p,q,l]=cams[i]
- camera.near=i===6||i===2?.005:.11
- if(instant){
-  fly=null
-  curPos.fromArray(p);dstPos.fromArray(p)
-  curTgt.fromArray(q);dstTgt.fromArray(q)
-  curLens=dstLens=l
-  syncCamera();setDpr(hiDpr);refDirty=true;renderOnce(true)
- }else{
-  fly={t:0,dur:.65,p0:curPos.clone(),t0:curTgt.clone(),l0:curLens,p1:new T.Vector3().fromArray(p),t1:new T.Vector3().fromArray(q),l1:l}
-  dstPos.copy(fly.p1);dstTgt.copy(fly.t1);dstLens=l
-  wake(true)
- }
-}
-function setDpr(d){
- if(!renderer||Math.abs(curDpr-d)<.01)return
- curDpr=d
- renderer.setPixelRatio(d)
- const w=area.clientWidth,h=area.clientHeight
- if(w>0&&h>0)renderer.setSize(w,h,false)
-}
-function syncCamera(){
- camera.position.copy(curPos)
- camera.fov=calcFov(curLens)
- camera.updateProjectionMatrix()
- camera.lookAt(curTgt)
-}
-function resize(){
- if(!active||!ready)return
- const w=area.clientWidth,h=area.clientHeight
- if(!w||!h)return
- camera.aspect=w/h
- syncCamera()
- renderer.setSize(w,h,false)
- refDirty=true;renderOnce(true)
-}
-function renderOnce(withReflect){
- let seeRiver=(idx!==2&&idx!==6)||curPos.distanceTo(curTgt)>4
- if(seeRiver&&(withReflect||refDirty)){
-  viewRef.copy(camera)
-  viewRef.position.y=-camera.position.y
-  viewRef.up.set(0,1,0)
-  viewRef.lookAt(curTgt.x,-curTgt.y,curTgt.z)
-  water.visible=false
-  renderer.clippingPlanes=[clipPlane]
-  renderer.setRenderTarget(reflect);renderer.render(world,viewRef)
-  renderer.setRenderTarget(null);renderer.clippingPlanes=[]
-  water.visible=true
-  refDirty=false
- }
- water.material.uniforms.size.value.set(can.width,can.height)
- renderer.render(world,camera)
-}
-function wake(isMove=true){
- if(!active||!ready)return
- if(isMove){
-  moving=true
-  if(hdTimer){clearTimeout(hdTimer);hdTimer=0}
-  setDpr(loDpr)
- }
- if(!rafId){lastTs=performance.now();rafId=requestAnimationFrame(loop)}
-}
-function loop(ts){
- rafId=0
- if(!active||!ready)return
- const dt=Math.min(.05,Math.max(.004,(ts-lastTs)/1000))
- lastTs=ts
- let stillMoving=false
- if(fly){
-  fly.t=Math.min(1,fly.t+dt/fly.dur)
-  const e=fly.t<.5?4*fly.t*fly.t*fly.t:1-Math.pow(-2*fly.t+2,3)/2
-  curPos.lerpVectors(fly.p0,fly.p1,e)
-  curTgt.lerpVectors(fly.t0,fly.t1,e)
-  curLens=fly.l0+(fly.l1-fly.l0)*e
-  if(fly.t>=1){fly=null;refDirty=true}
-  else stillMoving=true
- }else{
-  const k=1-Math.exp(-dt*14)
-  curPos.lerp(dstPos,k)
-  curTgt.lerp(dstTgt,k)
-  curLens+=(dstLens-curLens)*k
-  const dp=curPos.distanceToSquared(dstPos)
-  const dq=curTgt.distanceToSquared(dstTgt)
-  if(dp>1e-7||dq>1e-7||Math.abs(dstLens-curLens)>1e-3||pts.size>0){
-   stillMoving=true
-  }else{
-   curPos.copy(dstPos);curTgt.copy(dstTgt);curLens=dstLens
-  }
- }
- syncCamera()
- renderOnce(false)
- if(stillMoving){
-  rafId=requestAnimationFrame(loop)
- }else{
-  moving=false
-  if(hdTimer)clearTimeout(hdTimer)
-  hdTimer=setTimeout(()=>{
-   hdTimer=0
-   if(!active||!ready||moving||pts.size>0)return
-   setDpr(hiDpr);refDirty=true;renderOnce(true)
-  },90)
- }
-}
-function loadThree(){
- if(window.THREE)return Promise.resolve(window.THREE)
+
+function loadScript(src){
  return new Promise((res,rej)=>{
+  const existing=document.querySelector(`script[data-src="${src}"]`)
+  if(existing){
+   if(existing.dataset.done==='1')return res()
+   existing.addEventListener('load',res,{once:true})
+   existing.addEventListener('error',()=>rej(new Error('脚本加载失败')),{once:true})
+   return
+  }
   const s=document.createElement('script')
-  s.src='assets/three.min.js'
-  s.onload=()=>window.THREE?res(window.THREE):rej(new Error('Three.js 加载异常'))
-  s.onerror=()=>rej(new Error('3D 引擎下载失败，请重试'))
+  s.src=src;s.dataset.src=src
+  s.onload=()=>{s.dataset.done='1';res()}
+  s.onerror=()=>rej(new Error('无法加载 '+src))
   document.head.appendChild(s)
  })
 }
-async function loadModelBin(){
- const resp=await fetch('assets/model.bin?v=023e152c')
- if(!resp.ok)throw new Error('模型文件加载失败 ('+resp.status+')')
- const total=Number(resp.headers.get('content-length'))||2330000
- if(!resp.body||!resp.body.getReader){
-  info.textContent='正在下载三维模型 (2.2 MB)…'
-  return new Uint8Array(await resp.arrayBuffer())
- }
- const reader=resp.body.getReader()
- const chunks=[];let received=0
- while(true){
-  const {done,value}=await reader.read()
-  if(done)break
-  chunks.push(value);received+=value.byteLength
-  const pct=Math.min(99,Math.round(received/total*100))
-  info.textContent=`正在加载三维模型 ${pct}% (${(received/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB)…`
- }
- const out=new Uint8Array(received);let pos=0
- for(const c of chunks){out.set(c,pos);pos+=c.byteLength}
- return out
-}
-async function init(){
- info.textContent='正在加载 3D 引擎…'
- T=await loadThree()
- curPos=new T.Vector3();curTgt=new T.Vector3();dstPos=new T.Vector3();dstTgt=new T.Vector3()
- clipPlane=new T.Plane(new T.Vector3(0,1,0),0)
- const input=await loadModelBin()
- if(typeof DecompressionStream==='undefined')throw new Error('当前浏览器版本较旧，建议用系统浏览器打开体验 3D 漫游')
- info.textContent='正在展开三维场景…'
- let bin=await new Response(new Blob([input]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()
- renderer=new T.WebGLRenderer({canvas:can,antialias:!isTouch,alpha:false,powerPreference:'high-performance'})
- renderer.setPixelRatio(hiDpr);curDpr=hiDpr
- renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.88
- renderer.shadowMap.enabled=true
- renderer.shadowMap.type=isTouch?T.PCFShadowMap:T.PCFSoftShadowMap
- renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true
- camera=new T.PerspectiveCamera(47,1,.08,1800)
- world=new T.Scene();world.background=new T.Color(0xefe3c9);world.fog=new T.FogExp2(0xf1d9b7,.0059)
- world.add(new T.HemisphereLight(0xfff1d7,0x7593b4,1.02))
- const sun=new T.DirectionalLight(0xffdfb4,3.1);sun.position.set(-52,42,36);sun.castShadow=true
- Object.assign(sun.shadow.camera,{left:-74,right:74,top:63,bottom:-66,near:.1,far:215})
- const sm=isTouch?1024:2048
- sun.shadow.mapSize.set(sm,sm);sun.shadow.normalBias=.023;sun.shadow.bias=-.00027;world.add(sun)
- let flame=new T.PointLight(0xff9236,.48,2.35);flame.position.set(-32.765,2.975,24.336);world.add(flame)
- let off=0
- for(let [rgb,t,n,k] of sets){
-  let geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(new Float32Array(bin,off,n*3),3));off+=n*12;geo.setIndex(new T.BufferAttribute(new Uint32Array(bin,off,k),1));off+=k*4
-  const color=new T.Color(...rgb)
-  let mat=new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:t===3?.28:.72,metalness:t===3?.33:0,flatShading:true})
-  if(t!==2){
-   mat.customProgramCacheKey=()=>'lite_'+String(t)
-   mat.onBeforeCompile=shader=>{
-    shader.vertexShader='varying vec3 xyz;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n xyz=position;')
-    shader.fragmentShader=`varying vec3 xyz;
-     float rand2(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
-     float grain(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rand2(i),rand2(i+vec2(1,0)),f.x),mix(rand2(i+vec2(0,1)),rand2(i+vec2(1)),f.x),f.y);}
-     `+shader.fragmentShader.replace('#include <color_fragment>',`
-      #include <color_fragment>
-      vec2 q=vec2(xyz.x+xyz.z*.17,xyz.z+xyz.y*.85);
-      float g=grain(q*8.)*.68+grain(q*36.)*.32;
-      diffuseColor.rgb*=.65+g*.52;
-      ${t===1?'float w=grain(vec2(q.x*3.,(q.y+g*.02)*84.));diffuseColor.rgb*=.58+w*.52;':''}
-      `)
+
+async function ensure3D(){
+ if(app3d)return app3d
+ if(!loading3d){
+  loading3d=(async()=>{
+   if(!window.THREE){
+    info.textContent='正在加载轻量 3D 引擎…'
+    await loadScript('assets/three.min.js')
    }
-  }
-  if(t===2){mat.emissive.copy(color);mat.emissiveIntensity=2.2}
-  const mesh=new T.Mesh(geo,mat);mesh.castShadow=true;mesh.receiveShadow=true;world.add(mesh)
+   if(!window.createPujiang3D){
+    info.textContent='正在构建 1911 浦江场景…'
+    await loadScript('assets/scene3d.js?v=20261212')
+   }
+   app3d=window.createPujiang3D(can,area,info,isTouch)
+   return app3d
+  })().catch(e=>{loading3d=null;throw e})
  }
- reflect=new T.WebGLRenderTarget(isTouch?384:512,isTouch?256:384)
- viewRef=new T.PerspectiveCamera()
- let geo=new T.PlaneGeometry(1250,1250);geo.rotateX(-Math.PI/2)
- water=new T.Mesh(geo,new T.ShaderMaterial({
- uniforms:{image:{value:reflect.texture},size:{value:new T.Vector2()}},
- vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`uniform sampler2D image;uniform vec2 size;varying vec3 p;
- float hash(vec2 p){vec3 t=fract(vec3(p.xyx)*.1031); t+=dot(t,t.yzx+33.33);return fract((t.x+t.y)*t.z);}
- float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}
- void main(){
- vec3 v=normalize(cameraPosition-p);
- vec2 st=gl_FragCoord.xy/size;st.y=1.-st.y;
- vec2 q=p.xz*vec2(1.2,3.3);
- float j=n(q)*.55+n(q*3.1)*.30+n(q*8.2)*.15-.5;
- float k=n(q.yx*1.32)-.5;
- vec2 offset=vec2(k*.025,j*.183);
- vec3 reflectColor=texture2D(image,clamp(st+offset,vec2(.005),vec2(.995))).rgb;
- vec3 col=mix(vec3(.021,.046,.051),reflectColor,.12+.36*pow(1.-max(v.y,0.),4.))+j*.07;
- float glint=pow(max(0.,dot(reflect(-v,normalize(vec3(.18*k,1.,j*.65))),normalize(vec3(.76,.21,-.57)))),256.);
- col+=vec3(1.,.71,.35)*glint*1.6;
- col=mix(col,vec3(.78,.68,.55),smoothstep(90.,430.,length(cameraPosition-p)));
- gl_FragColor=vec4(col,1.);
- #include <tonemapping_fragment>
- #include <colorspace_fragment>
- }`
- }))
- world.add(water)
- const sky=new T.Mesh(new T.SphereGeometry(760,24,14),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 dir; void main(){vec3 v=normalize(dir);float d=distance(v,normalize(vec3(.76,.21,-.57)));vec3 c=mix(vec3(.96,.87,.73),vec3(.26,.47,.60),smoothstep(.0,.67,v.y));c+=vec3(1.,.6,.26)*exp(-d*6.)*.48+vec3(.7)*(1.-smoothstep(.015,.019,d));gl_FragColor=vec4(c,1.);}' }));world.add(sky)
- ready=true
+ return loading3d
 }
+
 function mode(yes){
- active=yes;can.hidden=!yes;im.hidden=yes;$('#stills').classList.toggle('on',!yes);$('#live').classList.toggle('on',yes)
- if(yes&&ready){
-  const w=area.clientWidth,h=area.clientHeight
-  if(w&&h){camera.aspect=w/h;renderer.setSize(w,h,false)}
- }
+ active=yes;can.hidden=!yes;im.hidden=yes
+ $('#stills').classList.toggle('on',!yes);$('#live').classList.toggle('on',yes)
+ if(yes&&app3d)app3d.start(idx)
+ else if(app3d)app3d.stop()
  select(idx,true)
 }
+
 $('#stills').onclick=()=>mode(false)
 $('#live').onclick=async()=>{
- if(pending)return
- try{if(!ready){pending=true;await init()}mode(true)}
+ try{await ensure3D();mode(true)}
  catch(e){console.error(e);mode(false);info.textContent=e?.message||'实时漫游需要支持 WebGL 的新版浏览器'}
- finally{pending=false}
 }
-$('#about').onclick=()=>$('dialog').showModal();$('#close').onclick=()=>$('dialog').close()
+$('#about').onclick=()=>$('dialog').showModal()
+$('#close').onclick=()=>$('dialog').close()
 $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
-window.onresize=resize
+window.onresize=()=>{if(active&&app3d)app3d.resize()}
 window.onkeydown=e=>{if($('dialog').open)return;if(e.key==='ArrowLeft')select(idx-1);if(e.key==='ArrowRight')select(idx+1)}
-can.oncontextmenu=e=>e.preventDefault()
-function zoomBy(factor){
- fly=null
- let offset=dstPos.clone().sub(dstTgt)
- offset.setLength(T.MathUtils.clamp(offset.length()*factor,.11,195))
- dstPos.copy(dstTgt).add(offset)
- dstPos.y=Math.max(.2,dstPos.y)
- wake(true)
-}
-can.onpointerdown=e=>{
- if(!ready)return
- fly=null
- pts.set(e.pointerId,[e.clientX,e.clientY])
- can.setPointerCapture(e.pointerId)
- if(pts.size===1){drag=[e.clientX,e.clientY,e.button]}
- else if(pts.size===2){
-  drag=null
-  const [a,b]=[...pts.values()]
-  pinchDist=Math.hypot(a[0]-b[0],a[1]-b[1])
+
+// Mobile swipe left/right on gallery photo for instant switching
+let swipeX=0
+im.addEventListener('touchstart',e=>{if(e.touches.length===1)swipeX=e.touches[0].clientX},{passive:true})
+im.addEventListener('touchend',e=>{
+ if(!swipeX||e.changedTouches.length!==1)return
+ const dx=e.changedTouches[0].clientX-swipeX;swipeX=0
+ if(Math.abs(dx)>45)select(idx+(dx<0?1:-1))
+},{passive:true})
+
+// Background silent warm-up: preload all 7 HD gallery images & prefetch 3D scripts
+function warmUp(){
+ imgCache.set(pics[0],im)
+ const queue=pics.slice(1)
+ let i=0
+ function nextImg(){
+  if(i>=queue.length){
+   // Gently prefetch Three.js & 21KB scene script so entering 3D mode is instant
+   loadScript('assets/three.min.js').then(()=>loadScript('assets/scene3d.js?v=20261212')).catch(()=>{})
+   return
+  }
+  const u=queue[i++]
+  if(imgCache.has(u))return nextImg()
+  const g=new Image();g.onload=g.onerror=nextImg;g.src=u;imgCache.set(u,g)
  }
+ nextImg()
 }
-const endPtr=e=>{
- pts.delete(e.pointerId)
- if(pts.size<2)pinchDist=0
- if(pts.size===1){const [x,y]=[...pts.values()][0];drag=[x,y,0]}
- else drag=null
-}
-can.onpointerup=can.onpointercancel=endPtr
-can.onpointermove=e=>{
- if(!pts.has(e.pointerId)||!ready)return
- pts.set(e.pointerId,[e.clientX,e.clientY])
- if(pts.size===2){
-  const [a,b]=[...pts.values()]
-  const d=Math.hypot(a[0]-b[0],a[1]-b[1])
-  if(pinchDist>0&&d>0){zoomBy(pinchDist/d)}
-  pinchDist=d
-  return
- }
- if(!drag)return
- fly=null
- const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag[0]=e.clientX;drag[1]=e.clientY
- const delta=dstPos.clone().sub(dstTgt),v=new T.Spherical().setFromVector3(delta)
- if(drag[2]===2||e.shiftKey){
-  let shift=new T.Vector3(-dx,dy,0).multiplyScalar(v.radius/area.clientHeight*Math.tan(camera.fov*Math.PI/360)*2).applyQuaternion(camera.quaternion)
-  dstTgt.add(shift);dstPos.add(shift)
- }else{
-  v.theta-=dx*.005;v.phi=T.MathUtils.clamp(v.phi-dy*.0045,.04,Math.acos(-Math.min(.98,(dstTgt.y-.24)/v.radius)))
-  dstPos.copy(dstTgt).add(delta.setFromSpherical(v))
- }
- wake(true)
-}
-can.onwheel=e=>{e.preventDefault();if(!ready)return;zoomBy(Math.exp(e.deltaY*.0011))}
+window.addEventListener('load',()=>setTimeout(warmUp,250))
 select(0)
 </script></html>
